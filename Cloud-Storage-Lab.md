@@ -27,3 +27,6 @@ You should get some output like this - telling us that versioning is indeed turn
 
 <img width="856" alt="Screen Shot 2023-06-08 at 4 41 10 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/e3432204-b2fc-481e-aaf1-7643cbd460c2">
 
+
+## Utilizing the console for versioning
+
