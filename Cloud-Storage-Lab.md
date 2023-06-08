@@ -12,12 +12,18 @@ Also go ahead and open up Cloud Shell:
 <img width="858" alt="Screen Shot 2023-06-08 at 4 18 07 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/97e834a6-3525-4db5-9864-cf2a6f5b8255">
 
 
-All of the setup for versioning takes place through the command line and NOT through the web console.
+We can setup versioning for our bucket either through the command line or through the web console.
 
-By default all versioning is off. To check that versioning is turned on, we have to execute this command:
+Let's try the command line to get some familiarity working with the GCP CLI.
+
+By default all versioning is off. To check that versioning is turned on, we have to execute this command - where you replace `<BUCKET>` with the name of the bucket.
 
 ```bash
 gsutil versioning get gs://<BUCKET>
 ```
 
+You should get some output like this - telling us that versioning is indeed turned off:
+
+
+<img width="856" alt="Screen Shot 2023-06-08 at 4 41 10 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/e3432204-b2fc-481e-aaf1-7643cbd460c2">
 
