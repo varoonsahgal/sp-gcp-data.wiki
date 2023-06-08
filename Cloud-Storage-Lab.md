@@ -10,3 +10,14 @@ Navigate to Cloud Storage -> buckets -> create a new bucket
 Also go ahead and open up Cloud Shell:
 
 <img width="858" alt="Screen Shot 2023-06-08 at 4 18 07 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/97e834a6-3525-4db5-9864-cf2a6f5b8255">
+
+
+All of the setup for versioning takes place through the command line and NOT through the web console.
+
+By default all versioning is off. To check that versioning is turned on, we have to execute this command:
+
+```bash
+gsutil versioning get gs://<BUCKET>
+```
+
+
