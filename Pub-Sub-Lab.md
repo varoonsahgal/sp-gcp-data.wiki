@@ -1,3 +1,17 @@
+In this lab we will set up pub/sub and use Dataflow as a subscriber which will then send data over to BigQuery.
+
+We will have to enable some APIs - but why do we have to enable API's in the first place?  Why are they not enabled by default?
+
+There's a few reasons why we have to enable APIs:
+
+Security: Enabling APIs inherently introduces potential security risks. By not enabling APIs by default, GCP ensures that users have control over which APIs are enabled and can manage the associated security implications. It allows users to carefully evaluate and choose the APIs that they actually need for their specific use cases, reducing the attack surface and potential vulnerabilities.
+
+Cost Management: Enabling APIs can result in additional costs, especially for services that are billed based on API usage. By not enabling APIs by default, GCP helps users avoid unintended costs that may arise from inadvertently enabling APIs that they do not require. Users can enable specific APIs as needed, ensuring they have full visibility and control over their usage and associated costs.
+
+Resource Utilization: Enabling APIs consumes system resources, such as CPU, memory, and network bandwidth. By not enabling APIs by default, GCP minimizes resource consumption until explicitly requested by users. This approach helps ensure optimal resource allocation and avoids unnecessary resource utilization for services that may not be relevant to every user.
+
+
+
 Navigate to pub/sub then create a topic and name it `<your-initials>-streaming-topic`.
 
 Leave the defaults alone and that will automatically create a subscription for you as well.
