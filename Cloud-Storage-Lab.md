@@ -83,7 +83,34 @@ gsutil ls -a gs://<BUCKET>
 
 You will see that the console will output the object with information - so it's still in the bucket - its just archived!!
 
-If you want to make the archived version a live version again
+If you want to make the archived version a live version again you have a couple of options - copy and move
+
+A copy would leave the archived copy behind while also creating a NEW live copy.
+
+A move command would remove the archived copy and replace it with a new live copy.
+
+You can do this in the command line simply by running:
+
+```bash
+gsutil mv <the full path of current archived version + generation number> <the full path of current archived version WITHOUT the generation number>
+```
+
+Check the listing of the bucket again and you should see that the generation number has changed.
+
+You can refresh the bucket in the console and you should see the object.
+
+Create a file -> add some text saying "version 1" to it -> copy it into your bucket -> open it by clicking on it in the console and it should say version 1.
+
+Then, go ahead and update file in Cloudshell (you can use vim), and change the text to "Version 2".  Finally, copy it over to the bucket using the command:
+
+```bash
+gsutil cp somefilet.xt gs://<your-bucket>
+```
+
+
+
+
+
 
 
 
