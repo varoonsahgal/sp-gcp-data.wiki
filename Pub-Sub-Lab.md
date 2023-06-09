@@ -19,7 +19,9 @@ gcloud services enable dataflow.googleapis.com
 gcloud services enable pubsub.googleapis.com
 ```
 
-Then, navigate to Cloud Storage and create a new bucket - name it something like `pubsubbucket`
+Then, navigate to Cloud Storage and create a new bucket - it needs to be globally unique so name it something like `pubsubbucket-<yourinitials>-<today's date>`
+
+
 
 
 <img width="929" alt="Screen Shot 2023-06-08 at 7 34 50 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/5c4a6abd-ed85-433d-a9af-942003efdec7">
