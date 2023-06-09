@@ -21,6 +21,53 @@ gcloud services enable pubsub.googleapis.com
 
 Then, navigate to Cloud Storage and create a new bucket - it needs to be globally unique so name it something like `pubsubbucket-<yourinitials>-<today's date>`
 
+You could use this command to create a bucket with a name of your project ID so that it's unique:
+
+```bash
+gsutil mb gs://$DEVSHELL_PROJECT_ID
+```
+
+Note that gsutil is only used with the Google Cloud Storage service.
+
+## Create a Pub/Sub Topic
+
+
+Create a topic in the console by navigating to pub/sub and give the topic a name of sanfrancisco.  It will come with a default subscription.
+
+
+You can also do this in cloud shell like so:
+
+```bash
+gcloud pubsub topics create sanfrancisco
+```
+## Create a BigQuery dataset
+
+We will create a dataset in BigQuery - but first, what is BigQuery again?
+
+Imagine you have a massive amount of data, like customer information, sales records, or website logs. BigQuery allows you to store all that data in a structured and organized manner so that it can be easily accessed and analyzed later.
+
+Once your data is stored in BigQuery, you can perform complex queries on it. Queries are like questions you ask the data, such as "What were the total sales last month?" or "Which products are most popular among our customers?" BigQuery processes these queries extremely fast, even with terabytes or petabytes of data, allowing you to get answers in seconds or minutes.
+
+In BigQuery, a dataset is a container that holds and organizes your data.
+
+It acts as a logical grouping of related tables, views, and other BigQuery objects.
+
+Think of a dataset as a folder that allows you to organize and manage your data within BigQuery.
+
+
+Let's create a BigQuery dataset to stream data into:
+
+```bash
+bq mk --dataset $DEVSHELL_PROJECT_ID:demos
+```
+
+The table will be named average_speeds. We do not create the table, but Dataflow will create it within the dataset for us.
+
+
+
+
+
+
 
 
 
