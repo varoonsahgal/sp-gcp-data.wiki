@@ -107,6 +107,29 @@ Then, go ahead and update file in Cloudshell (you can use vim), and change the t
 gsutil cp somefilet.xt gs://<your-bucket>
 ```
 
+Refresh the bucket and you should see that the file says version 2.
+
+But, the great thing is that we have enabled versioning on this bucket so you should be able to see all versions of the file.
+
+Confirm this by running:
+
+```bash
+gsutil ls -a gs://<your-bucket>
+```
+
+You should see multiple versions of the file each with different generational numbers.  The highest generational number is the most recent.
+
+Now, the question is how do we restore the object file to an older version? 
+
+Well, copy the full path of the "version 1" file along with the generational number and run the copy command which will make it the latest object version:
+
+
+```bash
+gsutil cp <the full path of version 1 of object + generation number> <the full path of the bucket WITHOUT the generation number>
+```
+
+
+
 
 
 
