@@ -10,6 +10,21 @@ Cost Management: Enabling APIs can result in additional costs, especially for se
 
 Resource Utilization: Enabling APIs consumes system resources, such as CPU, memory, and network bandwidth. By not enabling APIs by default, GCP minimizes resource consumption until explicitly requested by users. This approach helps ensure optimal resource allocation and avoids unnecessary resource utilization for services that may not be relevant to every user.
 
+With that said, let's enable a couple of API's that we will need - you can navigate to API & Services in the left hand menu and then you can see an option to enable API and services in the middle of the page.  Go ahead and enable both Cloud Dataflow and PubSub.
+
+Note that alternatively you could enable the API's through the command line:
+
+```bash
+gcloud services enable dataflow.googleapis.com
+gcloud services enable pubsub.googleapis.com
+```
+
+Then, navigate to Cloud Storage and create a new bucket - name it something like `pubsubbucket`
+
+
+<img width="929" alt="Screen Shot 2023-06-08 at 7 34 50 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/5c4a6abd-ed85-433d-a9af-942003efdec7">
+
+
 
 
 Navigate to pub/sub then create a topic and name it `<your-initials>-streaming-topic`.
