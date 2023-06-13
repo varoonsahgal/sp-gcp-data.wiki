@@ -29,6 +29,10 @@ gsutil mb gs://$DEVSHELL_PROJECT_ID
 
 Note that gsutil is only used with the Google Cloud Storage service.  `mb` is shorthand for make bucket and then after that we provide the name of course.
 
+
+## Clone github repository
+We next want to clone a Github repository
+
 ## Create a Pub/Sub Topic
 
 
