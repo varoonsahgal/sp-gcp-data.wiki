@@ -146,5 +146,4 @@ For other considerations when versioning objects, read here: https://cloud.googl
 
 
 
-## Utilizing the console for versioning
 
