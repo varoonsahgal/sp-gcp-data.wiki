@@ -128,7 +128,7 @@ Well, copy the full path of the "version 1" file along with the generational num
 gsutil cp <the full path of version 1 of object + generation number> <the full path of the bucket WITHOUT the generation number>
 ```
 
-
+At the end of this, you should have 3 different versions of the file.
 
 
 
