@@ -104,7 +104,7 @@ Create a file -> add some text saying "version 1" to it -> copy it into your buc
 Then, go ahead and update file in Cloudshell (you can use vim), and change the text to "Version 2".  Finally, copy it over to the bucket using the command:
 
 ```bash
-gsutil cp somefilet.xt gs://<your-bucket>
+gsutil cp somefile.txt gs://<your-bucket>
 ```
 
 Refresh the bucket and you should see that the file says version 2.
