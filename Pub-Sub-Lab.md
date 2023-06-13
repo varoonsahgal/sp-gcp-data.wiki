@@ -19,7 +19,7 @@ gcloud services enable dataflow.googleapis.com
 gcloud services enable pubsub.googleapis.com
 ```
 
-Then, navigate to Cloud Storage and create a new bucket - it needs to be globally unique so name it something like `pubsubbucket-<yourinitials>-<today's date>`
+Then, navigate to Cloud Storage and create a new bucket - it needs to be a globally unique name (across all buckets created by ALL users of GCP), so let's just use your project ID to ensure that it's fully unique:
 
 You could use this command to create a bucket with a name of your project ID so that it's unique:
 
