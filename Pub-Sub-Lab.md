@@ -27,7 +27,7 @@ You could use this command to create a bucket with a name of your project ID so 
 gsutil mb gs://$DEVSHELL_PROJECT_ID
 ```
 
-Note that gsutil is only used with the Google Cloud Storage service.
+Note that gsutil is only used with the Google Cloud Storage service.  `mb` is shorthand for make bucket and then after that we provide the name of course.
 
 ## Create a Pub/Sub Topic
 
