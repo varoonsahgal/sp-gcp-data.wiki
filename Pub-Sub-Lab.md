@@ -19,7 +19,9 @@ gcloud services enable dataflow.googleapis.com
 gcloud services enable pubsub.googleapis.com
 ```
 
-Then, navigate to Cloud Storage and create a new bucket - it needs to be a globally unique name (across all buckets created by ALL users of GCP), so let's just use your project ID to ensure that it's fully unique:
+Next we will create a Cloud Storage bucket that Dataflow will use for it's staging needs.
+
+It needs to be a globally unique name (across all buckets created by ALL users of GCP), so let's just use your project ID to ensure that it's fully unique:
 
 You could use this command to create a bucket with a name of your project ID so that it's unique:
 
@@ -30,8 +32,16 @@ gsutil mb gs://$DEVSHELL_PROJECT_ID
 Note that gsutil is only used with the Google Cloud Storage service.  `mb` is shorthand for make bucket and then after that we provide the name of course.
 
 
-## Clone github repository
-We next want to clone a Github repository
+## Clone Github repository
+We next want to clone a Github repository, go ahead and run these commands:
+
+```bash
+cd ~
+git clone https://github.com/varoonsahgal/gcp-data.git
+```
+
+
+
 
 ## Create a Pub/Sub Topic
 
