@@ -119,6 +119,9 @@ This script passes along the Project ID, staging bucket (also the Project ID), a
 
 When complete, the streaming job will be subscribed to our Pub/Sub topic, and waiting for streaming input from our simulated sensor data.
 
+In the console, navigate to Cloud Dataflow and you can see the streaming job there.  There is no data streaming into it yet.  Click on the name of the Dataflow job and you can see the series of PCollection steps.  Recall that this is our data processing phase!
+
+Navigate to pub/sub and then subscribers - you should see that our Dataflow job is subscribed to our pub/sub topic and waiting for data from it!
 
 ## Publish Simulated Traffic Sensor Data to Pub/Sub via a Python Script and Pre-Created Dataset
 
