@@ -33,7 +33,7 @@ Note that gsutil is only used with the Google Cloud Storage service.  `mb` is sh
 
 
 ## Clone Github repository
-We next want to clone a Github repository, go ahead and run these commands:
+We next want to clone a Github repository, go ahead and run these commands - the repository has some data from Google that we will utilize:
 
 ```bash
 cd ~
@@ -41,19 +41,16 @@ git clone https://github.com/varoonsahgal/gcp-data.git
 ```
 
 
-
-
 ## Create a Pub/Sub Topic
 
 
-Create a topic in the console by navigating to pub/sub and give the topic a name of sanfrancisco.  It will come with a default subscription.
-
-
-You can also do this in cloud shell like so:
+Create a topic in cloud shell like so:
 
 ```bash
-gcloud pubsub topics create sanfrancisco
+gcloud pubsub topics create sandiego
 ```
+Navigate back to the console and if you search for "pub/sub" you should be able to find the topic that you just created.
+
 ## Create a BigQuery dataset
 
 We will create a dataset in BigQuery - but first, what is BigQuery again?
@@ -78,26 +75,103 @@ bq mk --dataset $DEVSHELL_PROJECT_ID:demos
 The table will be named average_speeds. We do not create the table, but Dataflow will create it within the dataset for us.
 
 
+## View the Dataflow template
 
 
+We will not be interacting with the template directly. We will be using a script that will install the Java environment and execute the template as a Dataflow job:
+
+```bash
+vim googledataengineer/courses/streaming/process/sandiego/src/main/java/com/google/cloud/training/dataanalyst/sandiego/AverageSpeeds.java
+```
 
 
+## Create the Dataflow streaming job
 
+Go to the Dataflow job script directory:
+
+```bash
+cd ~/googledataengineer/courses/streaming/process/sandiego 
+```
+
+Execute the script that creates the Dataflow streaming job, and subscribe to the Pub/Sub topic.
+
+This script passes along the Project ID, staging bucket (also the Project ID), and the name of the Java template to use:
+
+```bash
+./run_oncloud.sh $DEVSHELL_PROJECT_ID 
+$DEVSHELL_PROJECT_ID AverageSpeeds
+```
+
+When complete, the streaming job will be subscribed to our Pub/Sub topic, and waiting for streaming input from our simulated sensor data.
+
+
+## Publish Simulated Traffic Sensor Data to Pub/Sub via a Python Script and Pre-Created Dataset
+
+
+Browse to the Python script directory:
+
+```bash
+cd ~/googledataengineer/courses/streaming/publish
+```
+
+Install any requirements for the Python script:
+
+```bash
+pip install -U google-cloud-pubsub
+```
+
+Download the simulated sensor data:
+
+```bash
+gsutil cp gs://la-gcloud-course-resources/sandiego/sensor_obs2008.csv.gz .
+```
+
+Execute the Python script to publish simulated streaming data to Pub/Sub:
+
+```bash
+./send_sensor_data.py --speedFactor=60 --project=$DEVSHELL_PROJECT_ID
+```
+
+
+## View the Streamed Data in BigQuery
+
+In BigQuery, execute the following query to view the current streamed data, both in the table and in the streaming buffer:
+
+```bash
+SELECT *
+FROM `demos.average_speeds` LIMIT 1000
+```
+
+
+Notice the total count of records at the bottom. Wait about a minute and run the same query again (be sure to uncheck use cached results in query options) and notice that the number has increased.
+
+
+## Use Aggregated Queries to Gain Insights
+
+Let's get some use out of this data. If we wanted to forecast some necessary road maintenance, we would need to know which lanes have the most traffic, to know which ones will require resurfacing first.
+
+Enter the following query to view which lanes have the most sensor counts:
+
+```sql
+SELECT lane, count(lane) as total
+FROM `demos.average_speeds`
+GROUP BY lane
+ORDER BY total DESC
+```
+
+We can also view which lanes have the highest average speeds:
+
+```sql
+SELECT lane, avg(speed) as average_speed
+FROM `demos.average_speeds`
+GROUP BY lane
+ORDER BY average_speed DESC
+```
 
 
 <img width="929" alt="Screen Shot 2023-06-08 at 7 34 50 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/5c4a6abd-ed85-433d-a9af-942003efdec7">
 
 
 
-
-Navigate to pub/sub then create a topic and name it `<your-initials>-streaming-topic`.
-
-Leave the defaults alone and that will automatically create a subscription for you as well.
-
-The subscription that it creates will have a delivery type of Pull by default which is what we want - this means our subscriber will request delivery of messages from the topic as opposed to the pub/sub topic pushing messages to the subscriber as soon as they are received :
-
-<img width="1173" alt="Screen Shot 2023-06-08 at 6 43 14 PM" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/96dab772-93d3-4087-b73c-18d976e6bde5">
-
-Remember a publisher could be anything sending data - traffic sensors, cell phones, etc.
 
 
