@@ -106,7 +106,7 @@ You will see various references to Apache Beam constructs - read here for more i
 Go to the Dataflow job script directory:
 
 ```bash
-cd ~/gcpdata/courses/streaming/process/sandiego 
+cd ~/gcp-data/courses/streaming/process/sandiego 
 ```
 
 Execute the script that creates the Dataflow streaming job, and subscribe to the Pub/Sub topic.
@@ -127,7 +127,7 @@ When complete, the streaming job will be subscribed to our Pub/Sub topic, and wa
 Browse to the Python script directory:
 
 ```bash
-cd ~/gcpdata/courses/streaming/publish
+cd ~/gcp-data/courses/streaming/publish
 ```
 
 Install any requirements for the Python script:
