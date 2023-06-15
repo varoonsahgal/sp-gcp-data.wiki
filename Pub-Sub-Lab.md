@@ -89,11 +89,13 @@ We now have our pub/sub topic and biquery dataset created - now we need to creat
 
 Cloud Dataflow uses Apache Beam.  Let's take a look at the AverageSpeeds.java file - this is the Apache Beam template that Dataflow is going to use.
 
-We will not be interacting with the template directly. We will be using a script that will install the Java environment and execute the template as a Dataflow job:
+We will not be interacting with the template directly. We will be using a script that will install the Java environment and execute the template as a Dataflow job - but go ahead and take a look at the template:
 
 ```bash
 vim gcp-data/courses/streaming/process/sandiego/src/main/java/com/google/cloud/training/dataanalyst/sandiego/AverageSpeeds.java
 ```
+
+Towards the bottom is where it inserts into a BigQuery table.
 
 You will see various references to Apache Beam constructs - read here for more info: https://cloud.google.com/dataflow/docs/concepts/beam-programming-model#:~:text=A%20PCollection%20represents%20a%20potentially,each%20step%20in%20your%20pipeline.
 
@@ -104,7 +106,7 @@ You will see various references to Apache Beam constructs - read here for more i
 Go to the Dataflow job script directory:
 
 ```bash
-cd ~/googledataengineer/courses/streaming/process/sandiego 
+cd ~/gcpdata/courses/streaming/process/sandiego 
 ```
 
 Execute the script that creates the Dataflow streaming job, and subscribe to the Pub/Sub topic.
@@ -125,7 +127,7 @@ When complete, the streaming job will be subscribed to our Pub/Sub topic, and wa
 Browse to the Python script directory:
 
 ```bash
-cd ~/googledataengineer/courses/streaming/publish
+cd ~/gcpdata/courses/streaming/publish
 ```
 
 Install any requirements for the Python script:
