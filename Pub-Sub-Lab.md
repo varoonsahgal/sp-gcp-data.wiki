@@ -49,7 +49,11 @@ Create a topic in cloud shell like so:
 ```bash
 gcloud pubsub topics create sandiego
 ```
-Navigate back to the console and if you search for "pub/sub" you should be able to find the topic that you just created.
+It should create the topic pretty quickly.
+
+Navigate back to the console and if you search for "pub/sub" you should be able to find the topic that you just created.  
+
+We do not currently have any subscriptions, which we will fix when we create a streaming Dataflow job.
 
 ## Create a BigQuery dataset
 
@@ -66,11 +70,15 @@ It acts as a logical grouping of related tables, views, and other BigQuery objec
 Think of a dataset as a folder that allows you to organize and manage your data within BigQuery.
 
 
-Let's create a BigQuery dataset to stream data into:
+Let's create a BigQuery dataset to stream data into - run this command in Cloud Shell:
 
 ```bash
 bq mk --dataset $DEVSHELL_PROJECT_ID:demos
 ```
+
+Note that you may have to enable the BigQuery API which you can do through the console.
+
+The name of the dataset will be demos that will live within our project ID.
 
 The table will be named average_speeds. We do not create the table, but Dataflow will create it within the dataset for us.
 
