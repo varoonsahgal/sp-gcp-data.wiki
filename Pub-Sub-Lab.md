@@ -78,19 +78,25 @@ bq mk --dataset $DEVSHELL_PROJECT_ID:demos
 
 Note that you may have to enable the BigQuery API which you can do through the console.
 
-The name of the dataset will be demos that will live within our project ID.
+The name of the dataset will be demos that will live within our project ID.  You can navigate to BigQuery in the console and you should be able to see the demos folder within your project.
 
-The table will be named average_speeds. We do not create the table, but Dataflow will create it within the dataset for us.
+The table that we will be using will be named average_speeds (it does not exist yet). We do not create the table yet, but Dataflow will create it within the BigQuery dataset for us.
 
+
+We now have our pub/sub topic and biquery dataset created - now we need to create the Dataflow streaming job.
 
 ## View the Dataflow template
 
+Cloud Dataflow uses Apache Beam.  Let's take a look at the AverageSpeeds.java file - this is the Apache Beam template that Dataflow is going to use.
 
 We will not be interacting with the template directly. We will be using a script that will install the Java environment and execute the template as a Dataflow job:
 
 ```bash
-vim googledataengineer/courses/streaming/process/sandiego/src/main/java/com/google/cloud/training/dataanalyst/sandiego/AverageSpeeds.java
+vim gcp-data/courses/streaming/process/sandiego/src/main/java/com/google/cloud/training/dataanalyst/sandiego/AverageSpeeds.java
 ```
+
+You will see various references to Apache Beam constructs - read here for more info: https://cloud.google.com/dataflow/docs/concepts/beam-programming-model#:~:text=A%20PCollection%20represents%20a%20potentially,each%20step%20in%20your%20pipeline.
+
 
 
 ## Create the Dataflow streaming job
