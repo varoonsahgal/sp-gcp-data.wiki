@@ -114,8 +114,7 @@ Execute the script that creates the Dataflow streaming job, and subscribe to the
 This script passes along the Project ID, staging bucket (also the Project ID), and the name of the Java template to use:
 
 ```bash
-./run_oncloud.sh $DEVSHELL_PROJECT_ID 
-$DEVSHELL_PROJECT_ID AverageSpeeds
+./run_oncloud.sh $DEVSHELL_PROJECT_ID $DEVSHELL_PROJECT_ID AverageSpeeds
 ```
 
 When complete, the streaming job will be subscribed to our Pub/Sub topic, and waiting for streaming input from our simulated sensor data.
@@ -184,6 +183,12 @@ GROUP BY lane
 ORDER BY average_speed DESC
 ```
 
+
+## Flow of events for the lab
+This is what the Dataflow looks like for the lab:
+
+
+<img width="769" alt="Streaming Traffic Sensor Pipeline" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/ac31e06d-5cc7-4506-a16f-70d6200ab15a">
 
 
 
