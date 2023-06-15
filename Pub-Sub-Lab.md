@@ -185,7 +185,7 @@ ORDER BY average_speed DESC
 
 
 ## Flow of events for the lab
-This is what the Dataflow looks like for the lab:
+This is the set of events in this lab:
 
 
 <img width="769" alt="Streaming Traffic Sensor Pipeline" src="https://github.com/varoonsahgal/sp-gcp-data/assets/25653204/ac31e06d-5cc7-4506-a16f-70d6200ab15a">
