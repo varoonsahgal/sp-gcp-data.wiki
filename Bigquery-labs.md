@@ -11,5 +11,8 @@ Then move on to this lab here:
 
 https://www.cloudskillsboost.google/focuses/3618?parent=catalog
 
+And finally this lab here if you have time:
+
+https://www.cloudskillsboost.google/focuses/3460?parent=catalog
 
 
