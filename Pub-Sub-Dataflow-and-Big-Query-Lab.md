@@ -121,9 +121,11 @@ When complete, the streaming job will be subscribed to our Pub/Sub topic, and wa
 
 In the console, navigate to Cloud Dataflow and you can see the streaming job there.  There is no data streaming into it yet.  Click on the name of the Dataflow job and you can see the series of PCollection steps.  Recall that this is our data processing phase!
 
+Dataflow will basically be our ETL phase - it will convert/transform the data so that it's in an "analysis-ready" format for BigQuery.  Then, of course Dataflow will send the transformed data over to BigQuery.
+
 Navigate to pub/sub and then subscribers - you should see that our Dataflow job is subscribed to our pub/sub topic and waiting for data from it!
 
-Now, the next step is to send data to this pipeline - for this we have a Python script and some simulated sensor data.
+Now, the next step is to send some simulated traffic data to this pipeline - for this we have a Python script...in the next step we will run that script...
 
 ## Publish Simulated Traffic Sensor Data to Pub/Sub via a Python Script and Pre-Created Dataset
 
@@ -133,6 +135,8 @@ Browse to the Python script directory:
 ```bash
 cd ~/gcp-data/courses/streaming/publish
 ```
+
+Inside
 
 Install any requirements for the Python script:
 
