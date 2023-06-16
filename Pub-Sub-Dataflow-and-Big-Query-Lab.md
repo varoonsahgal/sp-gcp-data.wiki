@@ -123,7 +123,7 @@ In the console, navigate to Cloud Dataflow and you can see the streaming job the
 
 Navigate to pub/sub and then subscribers - you should see that our Dataflow job is subscribed to our pub/sub topic and waiting for data from it!
 
-Now the last step is to send data to this pipeline - for this we have a Python script and some simulated sensor data.
+Now, the next step is to send data to this pipeline - for this we have a Python script and some simulated sensor data.
 
 ## Publish Simulated Traffic Sensor Data to Pub/Sub via a Python Script and Pre-Created Dataset
 
