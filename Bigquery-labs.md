@@ -15,8 +15,12 @@ And finally this lab here if you have time:
 
 https://www.cloudskillsboost.google/focuses/3460?parent=catalog
 
-## Optional SQL basics lab
+## Optional SQL basics labs
 Go here for a nice review on SQL/overview of BigQuery:
 https://www.cloudskillsboost.google/focuses/2802?parent=catalog
+
+And a more advanced challenge lab here:
+https://www.cloudskillsboost.google/focuses/11988?parent=catalog
+
 
 
