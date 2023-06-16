@@ -156,10 +156,17 @@ Execute the Python script to publish simulated streaming data to Pub/Sub - every
 ./send_sensor_data.py --speedFactor=60 --project=$DEVSHELL_PROJECT_ID
 ```
 
+Once the data gets sent to pub/sub, Dataflow (our subscriber) will take the messages, transform them and put them into our BigQuery dataset. 
+
+You can leave the script running for now, but please be sure to kill it later with CTRL-C. 
+
+Go ahead and navigate to Dataflow and you should see the different stages being triggered in real time.
 
 ## View the Streamed Data in BigQuery
 
-In BigQuery, execute the following query to view the current streamed data, both in the table and in the streaming buffer:
+In BigQuery, navigate to demos and then to the average_speeds table.  You may or may not be able to see/preview data in the table depending on how quickly you view the data.
+
+Regardless, you should be able to query the table in BigQuery.  Go ahead and execute the following query against this table to view the current streamed data, both in the table and in the streaming buffer:
 
 ```bash
 SELECT *
@@ -172,7 +179,7 @@ Notice the total count of records at the bottom. Wait about a minute and run the
 
 ## Use Aggregated Queries to Gain Insights
 
-Let's get some use out of this data. If we wanted to forecast some necessary road maintenance, we would need to know which lanes have the most traffic, to know which ones will require resurfacing first.
+Let's get some use out of this data. If we wanted to forecast some necessary road maintenance, we would need to know which lanes have the most traffic, to know which ones will require resurfacing first.  In this data, we have 6 different lanes.
 
 Enter the following query to view which lanes have the most sensor counts:
 
@@ -191,6 +198,10 @@ FROM `demos.average_speeds`
 GROUP BY lane
 ORDER BY average_speed DESC
 ```
+
+## Kill the job
+
+Please be sure to kill the script in cloud shell by running CTRL-C
 
 
 ## Flow of events for the lab
