@@ -2,3 +2,7 @@ Execute this lab here - you do not need to click on Start Lab in the top left as
 
 https://www.cloudskillsboost.google/focuses/1836?parent=catalog
 
+If you finish early, run through this lab: https://www.cloudskillsboost.google/focuses/11952?parent=catalog
+
+
+
