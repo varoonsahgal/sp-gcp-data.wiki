@@ -144,13 +144,13 @@ Install any requirements for the Python script:
 pip install -U google-cloud-pubsub
 ```
 
-Download the simulated sensor data:
+Download the simulated sensor data which will be used by the Python script:
 
 ```bash
 gsutil cp gs://la-gcloud-course-resources/sandiego/sensor_obs2008.csv.gz .
 ```
 
-Execute the Python script to publish simulated streaming data to Pub/Sub:
+Execute the Python script to publish simulated streaming data to Pub/Sub - every 5 seconds this script will send hundreds of messages to our pub/sub topic :
 
 ```bash
 ./send_sensor_data.py --speedFactor=60 --project=$DEVSHELL_PROJECT_ID
